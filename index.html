@@ -1,0 +1,723 @@
+<!doctype html>
+<html lang="en" class="locked">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<!-- Asks search engines not to list this page. It does NOT make the page private. -->
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#22101e">
+<title>Hope springs eternal</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%23e4607b' d='M16 28S3 20 3 11a7 7 0 0 1 13-3 7 7 0 0 1 13 3c0 9-13 17-13 17z'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600&family=Fraunces:ital,opsz,wght@0,9..144,300..700;1,9..144,300..700&family=Pinyon+Script&display=swap" rel="stylesheet">
+
+<style>
+:root{
+  --night:#22101e;
+  --night-2:#32182c;
+  --rose:#e4607b;
+  --rose-deep:#c53f5f;
+  --peach:#ffb893;
+  --candle:#fff0dc;
+  --mauve:#b990a8;
+  --black:#0c060b;
+  --script:'Pinyon Script','Snell Roundhand','Apple Chancery',cursive;
+  --serif:'Fraunces',Georgia,'Times New Roman',serif;
+  --hand:'Caveat','Segoe Print','Bradley Hand',cursive;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+html.locked,html.locked body{overflow:hidden;height:100%}
+body{
+  margin:0;background:var(--night);color:var(--candle);
+  font:400 1.15rem/1.65 var(--serif);
+  -webkit-font-smoothing:antialiased;overflow-x:hidden;
+}
+svg path{fill:currentColor}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:2px solid var(--peach);outline-offset:4px}
+
+/* ---------- thin progress line ---------- */
+.progress{position:fixed;inset:0 0 auto 0;height:3px;z-index:61;pointer-events:none}
+.progress i{display:block;height:100%;width:100%;background:var(--peach);transform-origin:0 50%;transform:scaleX(0)}
+
+/* ---------- "Hope springs eternal", always with you ---------- */
+.dock{
+  position:fixed;top:10px;left:50%;z-index:60;
+  transform:translate(-50%,-140%);opacity:0;
+  background:none;border:0;padding:4px 14px;white-space:nowrap;
+  font:400 clamp(1.5rem,4.6vw,2rem)/1.2 var(--script);
+  color:var(--peach);
+  transition:transform .6s cubic-bezier(.2,.8,.2,1),opacity .6s,color .4s;
+}
+.dock.show{transform:translate(-50%,0);opacity:1}
+
+/* ---------- opening cover ---------- */
+.cover{position:fixed;inset:0;z-index:100;display:grid;place-items:center;text-align:center}
+.cover-half{position:absolute;top:0;bottom:0;width:50.5%;background:var(--night-2);transition:transform 1.25s cubic-bezier(.7,0,.2,1)}
+.cover-half.l{left:0;box-shadow:inset -1px 0 0 rgba(255,184,147,.35)}
+.cover-half.r{right:0}
+.cover-card{position:relative;padding:2rem;transition:opacity .45s,transform .45s}
+.cover-for{margin:0;font-style:italic;color:var(--mauve)}
+.cover-name{margin:.1em 0 .45em;font:400 clamp(3.2rem,13vw,6.5rem)/1.1 var(--script);color:var(--candle)}
+.seal{
+  width:96px;height:96px;border-radius:50%;border:0;display:inline-grid;place-items:center;
+  background:radial-gradient(circle at 35% 30%,#f58aa0,var(--rose) 45%,var(--rose-deep));
+  color:var(--candle);box-shadow:0 10px 30px -6px rgba(228,96,123,.7),inset 0 -6px 12px rgba(120,20,50,.35);
+  animation:beat 1.6s ease-in-out infinite;
+}
+.seal svg{width:40px;height:40px}
+.cover-hint{margin:1.1em 0 0;font-size:1rem;color:var(--mauve)}
+.cover.gone{pointer-events:none}
+.cover.gone .cover-half.l{transform:translateX(-101%)}
+.cover.gone .cover-half.r{transform:translateX(101%)}
+.cover.gone .cover-card{opacity:0;transform:scale(.92)}
+@keyframes beat{0%,100%{transform:scale(1)}12%{transform:scale(1.09)}24%{transform:scale(1)}36%{transform:scale(1.06)}48%{transform:scale(1)}}
+
+/* ---------- hero ---------- */
+.hero{position:relative;min-height:100vh;min-height:100svh;display:grid;place-content:center;justify-items:center;text-align:center;padding:5rem 1.4rem;overflow:hidden}
+.hero-names{margin:0;font-style:italic;font-size:clamp(1.1rem,3vw,1.4rem);color:var(--peach)}
+.hope{margin:.12em 0 .22em;font:400 clamp(3.7rem,14.5vw,10.5rem)/1.02 var(--script);color:var(--candle);text-shadow:0 0 46px rgba(255,184,147,.32)}
+.hope span{display:inline-block;padding:.28em .2em;margin:-.28em -.12em;clip-path:inset(-20% 100% -20% 0)}
+body.open .hope span{animation:write 1.5s cubic-bezier(.6,.05,.3,1) forwards;animation-delay:calc(.7s + var(--i) * 1.05s)}
+@keyframes write{to{clip-path:inset(-20% -8% -20% 0)}}
+.hero-since,.hero-cue{opacity:0;transition:opacity 1.2s}
+.hero-since{margin:0;max-width:30ch;font-size:clamp(1.05rem,2.8vw,1.3rem)}
+.hero-cue{margin:3.2rem 0 0;font-style:italic;color:var(--mauve);font-size:1rem}
+.hero-cue::after{content:"";display:block;width:1px;height:46px;margin:.8rem auto 0;background:linear-gradient(var(--mauve),transparent);animation:cue 2s ease-in-out infinite}
+body.open .hero-since{opacity:1;transition-delay:4.2s}
+body.open .hero-cue{opacity:1;transition-delay:5.2s}
+@keyframes cue{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+.drift{position:absolute;inset:0;pointer-events:none}
+.drift svg{position:absolute;bottom:-40px;color:var(--rose);opacity:0;animation:rise linear infinite}
+@keyframes rise{0%{transform:translateY(0) rotate(-8deg);opacity:0}15%{opacity:var(--o)}85%{opacity:var(--o)}100%{transform:translateY(-110vh) rotate(12deg);opacity:0}}
+
+/* ---------- chapters ---------- */
+.chapter{
+  display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);align-items:center;
+  gap:clamp(2rem,6vw,6rem);max-width:1120px;margin:0 auto;
+  padding:clamp(5rem,16vh,10rem) clamp(1.4rem,6vw,4rem);
+}
+.chapter.flip .media{order:2}
+.copy .when{margin:0 0 .15em;font:600 1.6rem/1.2 var(--hand);color:var(--peach)}
+.copy h2{margin:0 0 .5em;font:italic 400 clamp(2.1rem,5.2vw,3.6rem)/1.08 var(--serif);letter-spacing:-.01em}
+.copy .body{margin:0;max-width:34ch;color:#f3dcd0;white-space:pre-line}
+.copy > *{opacity:0;transform:translateY(18px);transition:opacity .9s,transform .9s cubic-bezier(.2,.7,.2,1)}
+.chapter.in .copy > *{opacity:1;transform:none}
+.chapter.in .copy > :nth-child(2){transition-delay:.12s}
+.chapter.in .copy > :nth-child(3){transition-delay:.24s}
+
+.stack{display:flex;justify-content:center;align-items:flex-start;padding:1rem 0 2rem}
+.polaroid{
+  position:relative;margin:0;width:min(72%,330px);padding:12px 12px 10px;background:#fffaf2;color:var(--night);
+  box-shadow:0 2px 3px rgba(0,0,0,.25),0 26px 50px -14px rgba(0,0,0,.65);
+  opacity:0;transform:translateY(50px) rotate(calc(var(--tilt) * -3)) scale(.94);
+  transition:opacity .8s,transform 1.1s cubic-bezier(.2,.8,.2,1);transition-delay:calc(var(--i) * .16s);
+}
+.chapter.in .polaroid{opacity:1;transform:rotate(var(--tilt))}
+.polaroid + .polaroid{margin-left:-20%;margin-top:16%}
+.polaroid:first-child{z-index:1}
+.stack.many{flex-wrap:wrap}
+.stack.many .polaroid{width:48%}
+.stack.many .polaroid + .polaroid{margin-left:-6%;margin-top:9%}
+.polaroid.has-img{cursor:zoom-in}
+.frame{aspect-ratio:4/5;overflow:hidden;background:#ead6c8}
+.frame img{display:block;width:100%;height:100%;object-fit:cover}
+.frame.empty{display:grid;place-content:center;justify-items:center;gap:.5rem;padding:1rem;text-align:center;border:1.5px dashed #b98a9a;background:#f6e6da;font-size:.92rem;line-height:1.35;color:#6b3a52}
+.frame.empty svg{width:30px;height:30px;color:var(--rose)}
+.frame.empty b{font-weight:600;word-break:break-all}
+.polaroid figcaption{min-height:1.5em;padding-top:6px;text-align:center;font:500 1.45rem/1.2 var(--hand)}
+
+/* the ticket for the memory with no photo */
+.ticket{
+  position:relative;display:flex;width:min(100%,400px);margin:1rem auto;background:var(--candle);color:var(--night);
+  transform:rotate(-5deg);box-shadow:0 26px 50px -14px rgba(0,0,0,.65);
+  opacity:0;transition:opacity .8s,transform 1.1s cubic-bezier(.2,.8,.2,1);
+}
+.chapter.in .ticket{opacity:1}
+.ticket::before,.ticket::after{content:"";position:absolute;left:calc(72% - 11px);width:22px;height:22px;border-radius:50%;background:var(--night)}
+.ticket::before{top:-11px}.ticket::after{bottom:-11px}
+.t-main{flex:0 0 72%;padding:1.3rem 1.4rem;border-right:2px dashed rgba(34,16,30,.35)}
+.t-admit{display:block;font:400 clamp(2.2rem,8vw,3rem)/1 var(--script);color:var(--rose-deep)}
+.t-line{display:block;margin-top:.45rem;font-size:.95rem;line-height:1.35}
+.t-stub{flex:1;display:grid;place-content:center;text-align:center;padding:.6rem;font-size:.9rem;line-height:1.2}
+.t-stub b{display:block;font:600 2rem/1 var(--serif);color:var(--rose-deep)}
+
+/* ---------- quote transitions ---------- */
+.space{height:230vh}
+.veil{
+  position:fixed;inset:0;z-index:40;visibility:hidden;pointer-events:none;
+  display:grid;place-items:center;text-align:center;will-change:clip-path;
+}
+.veil-inner{width:100%;max-width:1000px;padding:0 7vw}
+.veil.beat{background:radial-gradient(110% 80% at 50% 35%,#f07e96,var(--rose) 55%,var(--rose-deep));color:var(--candle)}
+.veil.cinema{background:radial-gradient(70% 55% at 50% 0%,rgba(255,240,220,.16),transparent 70%),var(--black);color:#ffeeb0}
+.veil.count{background:radial-gradient(110% 80% at 50% 40%,#ffd2b6,var(--peach) 60%,#f79d78);color:var(--night)}
+
+.q-beat{margin:0;display:flex;flex-wrap:wrap;justify-content:center;align-items:baseline;gap:.1em .45em;font:italic 400 clamp(2rem,6.4vw,4.4rem)/1.15 var(--serif)}
+.q-beat span{opacity:0;transform:translateY(.5em) scale(.7);transition:opacity .3s,transform .55s cubic-bezier(.34,1.56,.64,1)}
+.q-beat span.on{opacity:1;transform:none}
+.q-beat .plain{flex-basis:100%}
+.q-beat .br{flex-basis:100%;height:0}
+.q-beat .pop{font-style:normal;font-weight:650;font-size:1.55em;line-height:1}
+.q-beat .script{flex-basis:100%;max-width:100%;font:400 1.9em/1.25 var(--script);color:#ffe7ad;text-shadow:0 2px 14px rgba(120,20,50,.45)}
+
+.q-sub-lead{margin:0 0 1.2rem;font-style:italic;font-size:clamp(1rem,2.6vw,1.2rem);color:#b9a58c}
+.q-sub{margin:0;font:italic 400 clamp(1.7rem,5vw,3.4rem)/1.2 var(--serif);text-shadow:0 2px 0 #000}
+.q-sub{white-space:pre-line}
+.q-sub .rest{visibility:hidden}
+
+.q-count-lead{margin:0;font:italic 400 clamp(1.9rem,5.6vw,3.6rem)/1.1 var(--serif)}
+.q-count{margin:0;font:650 clamp(6rem,30vw,19rem)/.92 var(--serif);font-variant-numeric:lining-nums tabular-nums;letter-spacing:-.03em;transition:transform .5s cubic-bezier(.34,1.56,.64,1),color .5s}
+.q-count.done{transform:scale(1.06);color:var(--rose-deep)}
+
+/* ---------- the counter ---------- */
+.counter{background:var(--night-2);text-align:center;padding:clamp(6rem,18vh,11rem) 1.4rem}
+.counter h2{margin:0;font:italic 400 clamp(1.6rem,4.4vw,2.5rem)/1.2 var(--serif)}
+.days{margin:.12em 0 0;font:650 clamp(7rem,36vw,21rem)/.9 var(--serif);font-variant-numeric:lining-nums tabular-nums;letter-spacing:-.03em;color:var(--peach)}
+.days-word{margin:-.15em 0 .5em;font:400 clamp(2.6rem,8vw,4.8rem)/1 var(--script)}
+.hms{display:flex;justify-content:center;gap:clamp(1.4rem,6vw,3.6rem);margin:0 0 2.2rem}
+.hms b{display:block;font:500 clamp(1.9rem,6.5vw,3rem)/1.1 var(--serif);font-variant-numeric:lining-nums tabular-nums}
+.hms span{font-size:.95rem;color:var(--mauve)}
+.since{margin:0 0 2.6rem;font-style:italic;color:var(--mauve)}
+.milestones{list-style:none;margin:0 auto;padding:0;max-width:36rem}
+.milestones li{padding:.85rem 0;border-top:1px solid rgba(255,240,220,.14)}
+.milestones li:last-child{border-bottom:1px solid rgba(255,240,220,.14)}
+.milestones b{font-weight:600;color:var(--peach)}
+
+/* ---------- the question ---------- */
+.finale{position:relative;min-height:100vh;min-height:100svh;display:grid;place-content:center;justify-items:center;text-align:center;padding:6rem 1.4rem 4rem;background:radial-gradient(110% 80% at 50% 30%,#f07e96,var(--rose) 55%,var(--rose-deep))}
+.finale h2{margin:0 0 1.1em;max-width:16ch;font:italic 400 clamp(2.3rem,7.4vw,5rem)/1.08 var(--serif);letter-spacing:-.01em}
+.answers{display:flex;flex-wrap:wrap;justify-content:center;gap:.9rem}
+.answers button{padding:.8em 1.7em;border-radius:999px;border:1.5px solid var(--candle);background:var(--candle);color:var(--night);font-weight:500;transition:transform .2s}
+.answers button + button{background:transparent;color:var(--candle)}
+.answers button:hover{transform:translateY(-2px)}
+.answers button:active{transform:scale(.97)}
+.finale :focus-visible{outline-color:var(--night)}
+.reply{white-space:pre-wrap;min-height:2.2em;margin:1.4rem 0 0;font:400 clamp(2rem,6vw,3.2rem)/1.1 var(--script);color:#ffe7ad;text-shadow:0 2px 14px rgba(120,20,50,.45)}
+.signoff{margin:4rem 0 0;font-style:italic;font-size:1rem;color:#ffe1dc}
+
+/* ---------- music button ---------- */
+.sound{
+  position:fixed;right:14px;bottom:14px;z-index:62;display:none;align-items:center;gap:.45em;
+  padding:.5em 1em;border-radius:999px;border:1px solid rgba(255,240,220,.45);
+  background:rgba(34,16,30,.86);color:var(--candle);font-size:.95rem;line-height:1.2;
+}
+.sound.ready{display:inline-flex}
+.sound .note{font-size:1.15em;line-height:1}
+.sound.off .note{opacity:.45;text-decoration:line-through}
+
+/* ---------- little extras ---------- */
+.burst{position:fixed;left:0;top:0;z-index:90;width:22px;height:22px;pointer-events:none;animation:burst var(--d) cubic-bezier(.2,.7,.3,1) forwards}
+.burst svg{display:block;width:100%;height:100%}
+@keyframes burst{from{transform:translate(var(--x0),var(--y0)) scale(.3);opacity:1}to{transform:translate(var(--x1),var(--y1)) scale(var(--s)) rotate(var(--r));opacity:0}}
+.lightbox{position:fixed;inset:0;z-index:95;display:none;place-content:center;justify-items:center;gap:.6rem;padding:4vh 4vw;background:rgba(18,7,15,.94);cursor:zoom-out}
+.lightbox.on{display:grid}
+.lightbox img{max-width:92vw;max-height:82vh;border:10px solid #fffaf2;box-shadow:0 30px 80px rgba(0,0,0,.6)}
+.lightbox p{margin:0;font:500 1.6rem var(--hand)}
+
+@media (max-width:780px){
+  .chapter{grid-template-columns:minmax(0,1fr);gap:2rem}
+  .chapter.flip .media{order:0}
+  .copy{text-align:center}
+  .copy .body{margin:0 auto}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms !important;animation-delay:0s !important;transition-duration:.01ms !important;transition-delay:0s !important}
+  .drift{display:none}
+}
+</style>
+</head>
+
+<body>
+<div class="progress" aria-hidden="true"><i id="bar"></i></div>
+<button class="dock" id="dock" title="Hope springs eternal">Hope springs eternal</button>
+
+<div class="cover" id="cover">
+  <div class="cover-half l"></div><div class="cover-half r"></div>
+  <div class="cover-card">
+    <p class="cover-for">A little something for</p>
+    <p class="cover-name" id="coverName"></p>
+    <button class="seal" id="open" aria-label="Open">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 28S3 20 3 11a7 7 0 0 1 13-3 7 7 0 0 1 13 3c0 9-13 17-13 17z"/></svg>
+    </button>
+    <p class="cover-hint">Tap the heart to open</p>
+  </div>
+</div>
+
+<header class="hero" id="hero">
+  <div class="drift" id="drift" aria-hidden="true"></div>
+  <p class="hero-names" id="heroNames"></p>
+  <h1 class="hope" id="hope"></h1>
+  <p class="hero-since" id="heroSince"></p>
+  <p class="hero-cue">Scroll for our story so far</p>
+</header>
+
+<main id="story"></main>
+
+<section class="counter" id="counter">
+  <h2>We have been us for</h2>
+  <p class="days" id="days">0</p>
+  <p class="days-word">days</p>
+  <div class="hms">
+    <div><b id="hh">00</b><span>hours</span></div>
+    <div><b id="mm">00</b><span>minutes</span></div>
+    <div><b id="ss">00</b><span>seconds</span></div>
+  </div>
+  <p class="since" id="since"></p>
+  <ul class="milestones" id="milestones"></ul>
+</section>
+
+<section class="finale" id="finale">
+  <h2 id="ask"></h2>
+  <div class="answers" id="answers"></div>
+  <p class="reply" id="reply" aria-live="polite"></p>
+  <p class="signoff" id="signoff"></p>
+</section>
+
+<button class="sound" id="sound" aria-pressed="true"><span class="note" aria-hidden="true">&#9834;</span><span id="soundLabel">Music on</span></button>
+
+<div class="lightbox" id="lightbox"><img alt=""><p></p></div>
+
+<script>
+/* =====================================================================
+   EDIT THIS PART. Everything on the page is built from CONFIG and STORY.
+   ===================================================================== */
+const CONFIG = {
+  her: "Hope",              // her name, shown on the cover and in the hero
+  him: "Gurleen",
+  startDate: "2026-07-29",     // the day you became official (YYYY-MM-DD)
+  startTime: "00:00",          // optional: the time it happened, 24h, e.g. "21:30"
+  photoFolder: "photos/",      // put your pictures in a folder with this name
+  music: "music/our-song.mp3", // your song file; starts when she taps the heart. "" for no music
+  musicStart: "0:18",          // where the song begins, as "minutes:seconds", e.g. "1:07"
+  musicVolume: 0.88,           // 0 (silent) to 1 (full)
+  hopeLine: "Hope Springs Eternal 💗",
+  question: "If I make you a website, will you make one back?",
+  answers: [
+    { label: "Yes, I will!", reply: "OKIEEE, then!\n >  ?>##  _[<  means I miss you!" },
+    { label: "I'll try", reply: "Wrong Answer Baby!" }
+  ],
+  dayMilestones: [50, 100, 150, 200, 300, 365, 500, 730, 1000, 1500, 2000]
+};
+
+/* The story, top to bottom. Reorder, add or remove items freely.
+   type "chapter": title, text, optional `when`, and `photos` (file names inside photoFolder).
+                   A photo can be "file.jpg" or { file: "file.jpg", note: "handwritten caption" }.
+                   Use visual: "ticket" instead of photos for the movie memory.
+   type "quote":   a full-screen transition between two chapters.
+                   style "beat"   = words land one at a time
+                   style "cinema" = letterbox bars and a typed subtitle
+                   style "count"  = a number that counts up as she scrolls            */
+const STORY = [
+  { type: "chapter",
+    when: "July 29, 2026",
+    title: "The Night We Became Us",
+    text: "The night \u201CYou and Me\u201D turned into \u201CUs.\u201D It has nothing been short of a roller coaster baby, and the best part is my love is still growing for you like the universe 💓",
+    photos: [ { file: "official-1.jpg", note: "day one" }, { file: "official-2.jpg" } ] },
+
+  { type: "quote", style: "beat",
+    parts: [
+      { text: "I love you",  look: "plain"  },
+      { text: "1\n",         look: "pop"    },
+      { text: "uh 2",         look: "pop"    },
+      { text: "uh 3",         look: "pop"    },
+      { text: "Honey Dew", look: "script" },
+      { text: "NO! CANTALOUPE!!", look: "script" }
+    ] },
+
+  { type: "chapter",
+    title: "Our First Night",
+    text: "I know people thought someone whooped your ass, but it was worth it baby 😭😭",
+    photos: [ { file: "first-night-1.jpg" } ] },
+
+  { type: "chapter",
+    title: "The First (& Only 🙂) Time  You Cooked Indian Food For Me",
+    text: "Thanks for making me breakfast and lunches baby. I will always be grateful ❤️",
+    photos: [ { file: "indian-food-1.jpg", note: "made by you" }, { file: "indian-food-2.jpg" } ] },
+
+  { type: "chapter", visual: "ticket",
+    title: "The Movie We Were Not Supposed To See",
+    text: "Get Ready for Avengers: Doomsday Baby!",
+    movie: "Spider-Man: Brand New Day" },                 // optional: the film's name, printed on the ticket
+
+  { type: "chapter",
+    title: "Moving Day",
+    text: "I really felt like I had a wife, and tbh I wish it is like that the next time we move.",
+    photos: [ { file: "moving-1.jpg", note: "the new place" }, { file: "moving-2.jpg" } ] },
+
+  { type: "chapter",
+    title: "Date Night At Olive Garden",
+    text: "After a few bumpy weeks, we hit the reset button. The night was still shaky, but we needed it.",
+    photos: [ { file: "olive-garden-1.jpg", note: "table for two" } ] },
+
+  { type: "quote", style: "cinema",
+    lead: "Meanwhile, an important fact",
+    text: "A Human Head Weighs 8 Pounds Baby\n  ❤️💛❤️💛❤️💛❤️💛 " },
+
+  { type: "quote", style: "count",
+    lead: "I love you",
+    count: 3000 }
+];
+/* ============================ end of editing ============================ */
+
+
+const HEART = "M16 28S3 20 3 11a7 7 0 0 1 13-3 7 7 0 0 1 13 3c0 9-13 17-13 17z";
+const heartSVG = '<svg viewBox="0 0 32 32" aria-hidden="true"><path d="' + HEART + '"/></svg>';
+const RM = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const $ = id => document.getElementById(id);
+const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+const ease = t => t * t * (3 - 2 * t);
+function h(tag, cls, text) {
+  const n = document.createElement(tag);
+  if (cls) n.className = cls;
+  if (text != null) n.textContent = text;
+  return n;
+}
+
+/* ---------- dates ---------- */
+const [SY, SM, SD] = CONFIG.startDate.split("-").map(Number);
+const [SH, SMin] = (CONFIG.startTime || "00:00").split(":").map(Number);
+const fmtLong = d => d.toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric" });
+const dayNumber = d => Math.round((Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) - Date.UTC(SY, SM - 1, SD)) / 864e5);
+
+function elapsed(now = new Date()) {
+  let days = dayNumber(now);
+  let secs = now.getHours() * 3600 + now.getMinutes() * 60 + now.getSeconds() - (SH * 3600 + SMin * 60);
+  if (secs < 0) { days -= 1; secs += 86400; }
+  if (days < 0) return { days: 0, h: 0, m: 0, s: 0 };
+  return { days, h: Math.floor(secs / 3600), m: Math.floor(secs / 60) % 60, s: secs % 60 };
+}
+function monthiversary(k) {                       // the date k months after the start
+  const d = new Date(SY, SM - 1 + k, SD);
+  return d.getDate() === SD ? d : new Date(SY, SM + k, 0);   // e.g. the 29th in a short February
+}
+function inDays(n) { return n === 0 ? "today" : n === 1 ? "tomorrow" : "in " + n.toLocaleString("en-US") + " days"; }
+
+function milestones(now = new Date()) {
+  const today = dayNumber(now), out = [];
+  const nextDay = CONFIG.dayMilestones.find(n => n >= today);
+  if (nextDay) out.push(["Day " + nextDay.toLocaleString("en-US"), new Date(SY, SM - 1, SD + nextDay), nextDay - today]);
+  for (let k = 1; k < 1200; k++) {
+    const d = monthiversary(k), left = dayNumber(d) - today;
+    if (left >= 0) {
+      const label = k % 12 === 0 ? (k / 12) + (k === 12 ? " year" : " years") : k + (k === 1 ? " month" : " months");
+      out.push([label, d, left]);
+      break;
+    }
+  }
+  const big = STORY.find(s => s.style === "count");
+  if (big && big.count > today) out.push(["Day " + big.count.toLocaleString("en-US"), new Date(SY, SM - 1, SD + big.count), big.count - today, "I plan to be there."]);
+  return out;
+}
+
+/* ---------- cover + hero ---------- */
+$("coverName").textContent = CONFIG.her;
+$("heroNames").textContent = CONFIG.him + " and " + CONFIG.her;
+$("dock").textContent = CONFIG.hopeLine;
+document.title = CONFIG.hopeLine;
+const hope = $("hope");
+hope.setAttribute("aria-label", CONFIG.hopeLine);
+CONFIG.hopeLine.split(" ").forEach((w, i) => {
+  const s = h("span", "", w);
+  s.style.setProperty("--i", i);
+  s.setAttribute("aria-hidden", "true");
+  hope.append(s, " ");
+});
+if (!RM) for (let i = 0; i < 9; i++) {
+  const d = document.createElement("div");
+  d.innerHTML = heartSVG;
+  const s = d.firstChild, size = 14 + Math.random() * 26;
+  s.style.cssText = "left:" + (4 + Math.random() * 92) + "%;width:" + size + "px;height:" + size + "px;--o:" + (0.12 + Math.random() * 0.2).toFixed(2) +
+    ";animation-duration:" + (13 + Math.random() * 12).toFixed(1) + "s;animation-delay:" + (Math.random() * 12).toFixed(1) + "s";
+  $("drift").append(s);
+}
+/* ---------- music: starts on the heart tap, because browsers only allow sound after a tap ---------- */
+const soundBtn = $("sound");
+let audio = null, wantMusic = true, fadeTimer = 0, startAt = 0, seekPending = false;
+if (CONFIG.music) {
+  audio = new Audio(CONFIG.music);
+  audio.preload = "auto"; audio.volume = 0;
+  audio.addEventListener("error", () => { audio = null; soundBtn.classList.remove("ready"); });   // no song file: no button
+  // Start point. Some browsers and local web servers ignore the first jump, so keep trying until it sticks,
+  // and if the server cannot jump at all, download the whole song first (a downloaded song can always jump).
+  startAt = String(CONFIG.musicStart || 0).split(":").reduce((t, part) => t * 60 + (parseFloat(part) || 0), 0);
+  seekPending = startAt > 0;
+  let triedDownload = false;
+  const jump = () => { try { audio.currentTime = startAt; } catch (e) {} };
+  const settle = () => { seekPending = false; if (wantMusic && !audio.paused) fadeTo(CONFIG.musicVolume); };
+  const checkStart = () => {
+    if (!audio || !seekPending || audio.readyState < 1) return;
+    if (startAt >= audio.duration) return settle();                       // start time is past the end of the song
+    if (audio.currentTime >= startAt - 0.5) return settle();              // already there
+    const n = audio.seekable.length;
+    if (n && audio.seekable.end(n - 1) >= startAt) return jump();
+    if (triedDownload || audio.readyState < 3) return;
+    triedDownload = true;
+    fetch(CONFIG.music).then(r => r.ok ? r.blob() : Promise.reject()).then(blob => {
+      audio.src = URL.createObjectURL(blob);
+      audio.addEventListener("loadedmetadata", () => { jump(); if (wantMusic) audio.play().catch(() => {}); }, { once: true });
+    }).catch(settle);                                                     // could not download: play from wherever it is
+  };
+  ["loadedmetadata", "canplay", "playing", "seeked", "timeupdate"].forEach(ev => audio.addEventListener(ev, checkStart));
+  audio.addEventListener("ended", () => { jump(); if (wantMusic) audio.play().catch(() => {}); });   // loop back to the same spot
+}
+function fadeTo(target, done) {
+  clearInterval(fadeTimer);
+  fadeTimer = setInterval(() => {
+    if (!audio) return clearInterval(fadeTimer);
+    const next = audio.volume + Math.sign(target - audio.volume) * 0.03;
+    if (Math.abs(target - audio.volume) <= 0.03) { audio.volume = target; clearInterval(fadeTimer); if (done) done(); }
+    else audio.volume = clamp(next);
+  }, 60);
+}
+function setMusic(on) {
+  if (!audio) return;
+  wantMusic = on;
+  soundBtn.classList.toggle("off", !on);
+  soundBtn.setAttribute("aria-pressed", String(on));
+  $("soundLabel").textContent = on ? "Music on" : "Music off";
+  if (on) audio.play().then(() => { if (!seekPending) fadeTo(CONFIG.musicVolume); }).catch(() => setMusic(false));   // stays silent until the start point is reached
+  else fadeTo(0, () => audio && audio.pause());
+}
+soundBtn.addEventListener("click", () => setMusic(!wantMusic));
+document.addEventListener("visibilitychange", () => {          // quiet when she switches tabs or locks her phone
+  if (!audio || !wantMusic) return;
+  if (document.hidden) audio.pause(); else audio.play().catch(() => {});
+});
+
+$("open").addEventListener("click", () => {
+  if (audio) { soundBtn.classList.add("ready"); setMusic(true); }
+  document.documentElement.classList.remove("locked");
+  document.body.classList.add("open");
+  $("cover").classList.add("gone");
+  setTimeout(() => $("cover").remove(), 1500);
+});
+
+/* ---------- story ---------- */
+const story = $("story");
+const veils = [], fitters = [];
+const TILTS = [-4, 3.5, -2.5, 5, -5, 2];
+let chapterIndex = 0;
+
+const io = new IntersectionObserver(entries => entries.forEach(e => {
+  if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); }
+}), { threshold: 0.22 });
+
+function polaroid(p, i) {
+  const photo = typeof p === "string" ? { file: p } : p;
+  const fig = h("figure", "polaroid");
+  fig.style.setProperty("--tilt", TILTS[i % TILTS.length] * (chapterIndex % 2 ? -1 : 1) + "deg");
+  fig.style.setProperty("--i", i);
+  const frame = h("div", "frame");
+  const img = new Image();
+  img.alt = photo.note || "";
+  img.onload = () => fig.classList.add("has-img");
+  img.onerror = () => {                              // no picture yet: say which file goes here
+    frame.classList.add("empty");
+    frame.innerHTML = heartSVG;
+    const msg = h("span", "", "Add your photo as ");
+    msg.append(h("b", "", CONFIG.photoFolder + photo.file));
+    frame.append(msg);
+  };
+  img.src = CONFIG.photoFolder + photo.file;
+  frame.append(img);
+  fig.append(frame, h("figcaption", "", photo.note || ""));
+  fig.addEventListener("click", () => { if (fig.classList.contains("has-img")) openLightbox(img.src, photo.note); });
+  return fig;
+}
+
+function ticket(c) {
+  const t = h("div", "ticket"), main = h("div", "t-main"), stub = h("div", "t-stub");
+  main.append(h("span", "t-admit", "Admit two"),
+              h("span", "t-line", "Feature: " + (c.movie || "whatever was playing")),
+              h("span", "t-line", "Paid: $0.00. No questions asked."));
+  stub.append(document.createTextNode("Row"), h("b", "", "us"));
+  t.append(main, stub);
+  return t;
+}
+
+function buildChapter(c) {
+  const sec = h("section", "chapter" + (chapterIndex % 2 ? " flip" : ""));
+  const media = h("div", "media");
+  if (c.visual === "ticket") media.append(ticket(c));
+  else {
+    const photos = c.photos || [];
+    const stack = h("div", "stack" + (photos.length > 2 ? " many" : ""));
+    photos.forEach((p, i) => stack.append(polaroid(p, i)));
+    media.append(stack);
+  }
+  const copy = h("div", "copy");
+  if (c.when) copy.append(h("p", "when", c.when));
+  copy.append(h("h2", "", c.title), h("p", "body", c.text));
+  sec.append(media, copy);
+  story.append(sec);
+  io.observe(sec);
+  chapterIndex++;
+}
+
+function buildQuote(q) {
+  const space = h("section", "space");
+  space.setAttribute("aria-hidden", "true");
+  story.append(space);
+  const el = h("div", "veil " + q.style), inner = h("div", "veil-inner");
+  el.append(inner);
+  let render, wipe, dock;
+
+  if (q.style === "beat") {
+    wipe = "iris"; dock = "var(--candle)";
+    const p = h("p", "q-beat");
+    const parts = q.parts.map(part => {
+      const s = h("span", part.look || "plain", part.text.trim()); p.append(s);
+      if (/\n\s*$/.test(part.text)) p.append(h("i", "br"));          // "\n" at the end of a part starts a new line
+      return s;
+    });
+    inner.append(p);
+    const fit = () => {                                   // shrink the words until every line fits on the screen
+      p.style.fontSize = "";
+      let size = parseFloat(getComputedStyle(p).fontSize);
+      for (let k = 0; k < 14 && (p.scrollWidth > inner.clientWidth * 0.86 + 1 || p.offsetHeight > innerHeight - 150); k++) {
+        size *= 0.92; p.style.fontSize = size + "px";
+      }
+    };
+    fitters.push(fit);
+    render = t => parts.forEach((s, i) => s.classList.toggle("on", t >= 0.03 + (i / parts.length) * 0.9));
+  }
+  else if (q.style === "cinema") {
+    wipe = "letterbox"; dock = "#ffeeb0";
+    if (q.lead) inner.append(h("p", "q-sub-lead", q.lead));
+    const p = h("p", "q-sub"), typed = h("span"), rest = h("span", "rest", q.text);
+    p.append(typed, rest); inner.append(p);
+    const chars = Array.from(q.text.replace(/[ \t]*\n[ \t]*/g, "\n").trim());   // whole characters, so emoji are never cut in half
+    rest.textContent = chars.join("");
+    let last = -1;
+    render = t => {
+      const n = Math.round(clamp(t / 0.85) * chars.length);
+      if (n !== last) { typed.textContent = chars.slice(0, n).join(""); rest.textContent = chars.slice(n).join(""); last = n; }
+    };
+  }
+  else {
+    wipe = "diagonal"; dock = "var(--night)";
+    const num = h("p", "q-count", "1");
+    inner.append(h("p", "q-count-lead", q.lead || ""), num);
+    let last = -1;
+    render = t => {
+      const u = clamp(t / 0.88);
+      const n = Math.max(1, Math.round(q.count * (1 - Math.pow(1 - u, 3))));
+      if (n !== last) { num.textContent = n; num.classList.toggle("done", n === q.count); last = n; }
+    };
+  }
+  document.body.append(el);
+  veils.push({ space, el, inner, render, wipe, dock });
+}
+
+function clipFor(wipe, o, c) {
+  if (wipe === "iris") return "circle(" + (76 * o * (1 - c)).toFixed(2) + "% at 50% 50%)";
+  if (wipe === "letterbox") return "inset(" + clamp((1 - o + c) * 50, 0, 50).toFixed(2) + "% 0)";
+  const r = o * 140, l = c * 140;                    // diagonal: sweeps in from the left, leaves to the right
+  return "polygon(" + l + "% 0," + r + "% 0," + (r - 40) + "% 100%," + (l - 40) + "% 100%)";
+}
+
+STORY.forEach(item => item.type === "quote" ? buildQuote(item) : buildChapter(item));
+const fitAll = () => fitters.forEach(f => f());
+fitAll();
+addEventListener("resize", fitAll);
+if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitAll);
+
+/* ---------- scroll: drives the quote transitions ---------- */
+const dockEl = $("dock"), bar = $("bar"), hero = $("hero"), finale = $("finale");
+let ticking = false;
+function onScroll() { if (!ticking) { ticking = true; requestAnimationFrame(frame); } }
+function frame() {
+  ticking = false;
+  const vh = innerHeight;
+  let dockColor = "";
+  for (const v of veils) {
+    const r = v.space.getBoundingClientRect();
+    const p = clamp((vh - r.top) / (r.height + vh));
+    if (p <= 0 || p >= 1) { v.el.style.visibility = "hidden"; continue; }
+    const o = ease(clamp(p / 0.18)), c = ease(clamp((p - 0.86) / 0.14));
+    v.el.style.visibility = "visible";
+    if (RM) v.el.style.opacity = o * (1 - c);
+    else v.el.style.clipPath = clipFor(v.wipe, o, c);
+    v.inner.style.opacity = clamp((p - 0.13) / 0.07) * (1 - clamp((p - 0.8) / 0.06));
+    v.render(clamp((p - 0.2) / 0.5));
+    if (o > 0.6 && c < 0.4) dockColor = v.dock;
+  }
+  const f = finale.getBoundingClientRect();
+  if (!dockColor && f.top < 50) dockColor = "var(--candle)";
+  dockEl.style.color = dockColor;
+  dockEl.classList.toggle("show", hero.getBoundingClientRect().bottom < 90);
+  const max = document.documentElement.scrollHeight - vh;
+  bar.style.transform = "scaleX(" + (max > 0 ? clamp(scrollY / max) : 0) + ")";
+}
+addEventListener("scroll", onScroll, { passive: true });
+addEventListener("resize", onScroll);
+frame();
+
+/* ---------- the clock: worked out from the date every second, so it never stops ---------- */
+const two = n => String(n).padStart(2, "0");
+let shownDay = -1;
+function tick() {
+  const e = elapsed();
+  $("hh").textContent = two(e.h); $("mm").textContent = two(e.m); $("ss").textContent = two(e.s);
+  if (e.days === shownDay) return;
+  shownDay = e.days;
+  $("days").textContent = e.days.toLocaleString("en-US");
+  const start = new Date(SY, SM - 1, SD);
+  $("heroSince").textContent = "Together since " + fmtLong(start) + ". Today is day " + e.days.toLocaleString("en-US") + ".";
+  $("since").textContent = "and counting, since " + fmtLong(start);
+  document.title = "Day " + e.days + " \u2665 " + CONFIG.hopeLine;
+  const ul = $("milestones");
+  ul.textContent = "";
+  milestones().forEach(([label, date, left, extra]) => {
+    const li = h("li");
+    li.append(h("b", "", label), document.createTextNode(" is " + inDays(left) + ", on " + fmtLong(date) + "." + (extra ? " " + extra : "")));
+    ul.append(li);
+  });
+}
+tick();
+setInterval(tick, 1000);
+
+/* ---------- the question ---------- */
+$("ask").textContent = CONFIG.question;
+$("signoff").textContent = "Made with love by " + CONFIG.him + ", for " + CONFIG.her + ".";
+CONFIG.answers.forEach(a => {
+  const b = h("button", "", a.label);
+  b.addEventListener("click", () => {
+    $("reply").textContent = a.reply;
+    const r = b.getBoundingClientRect();
+    burst(r.left + r.width / 2, r.top + r.height / 2, 34);
+  });
+  $("answers").append(b);
+});
+
+function burst(x, y, count) {
+  if (RM) return;
+  for (let i = 0; i < count; i++) {
+    const s = h("span", "burst");
+    s.innerHTML = heartSVG;
+    const a = Math.random() * Math.PI * 2, dist = 80 + Math.random() * 240;
+    s.style.cssText = "--x0:" + x + "px;--y0:" + y + "px;--x1:" + (x + Math.cos(a) * dist) + "px;--y1:" + (y + Math.sin(a) * dist - 120) + "px;" +
+      "--s:" + (0.8 + Math.random() * 1.8).toFixed(2) + ";--r:" + Math.round(Math.random() * 80 - 40) + "deg;--d:" + (0.9 + Math.random() * 0.9).toFixed(2) + "s;" +
+      "color:" + ["var(--candle)", "var(--peach)", "var(--rose)", "var(--night)"][i % 4];
+    document.body.append(s);
+    s.addEventListener("animationend", () => s.remove());
+  }
+}
+/* a small secret: tapping the calligraphy at the top throws hearts */
+dockEl.addEventListener("click", () => { const r = dockEl.getBoundingClientRect(); burst(r.left + r.width / 2, r.bottom, 18); });
+
+/* ---------- tap a photo to see it bigger ---------- */
+const lightbox = $("lightbox");
+function openLightbox(src, note) {
+  lightbox.querySelector("img").src = src;
+  lightbox.querySelector("p").textContent = note || "";
+  lightbox.classList.add("on");
+}
+lightbox.addEventListener("click", () => lightbox.classList.remove("on"));
+addEventListener("keydown", e => { if (e.key === "Escape") lightbox.classList.remove("on"); });
+</script>
+</body>
+</html>
